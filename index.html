@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Courtney's 31st B-Day Sticker Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "@imgly/background-removal": "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm"
+  }
+}
+</script>
+<style>
+  :root {
+    --c-bg: #f5ede0;
+    --c-ink: #2a2520;
+    --c-muted: #7a6f63;
+    --c-line: #2a2520;
+    --c-accent-1: #c98a8e;   /* dusty rose */
+    --c-accent-2: #e8d4b8;   /* warm cream */
+    --c-accent-3: #8a9a8c;   /* muted sage */
+    --c-paper: #fdf8ef;
+    --c-shadow: rgba(42, 37, 32, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  header {
+    padding: 32px 48px 20px;
+    border-bottom: 1.5px solid var(--c-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--c-paper);
+    position: relative;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: 4px;
+  }
+
+  .brand h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(32px, 4.6vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .brand h1 .alt {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .brand h1 .star {
+    display: inline-block;
+    color: var(--c-accent-1);
+    font-style: normal;
+    transform: translateY(-4px);
+  }
+
+  .meta {
+    text-align: right;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    line-height: 1.7;
+  }
+
+  .meta .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--c-ink);
+    text-transform: none;
+    letter-spacing: 0;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 320px 1fr 280px;
+    gap: 0;
+    min-height: calc(100vh - 130px);
+  }
+
+  @media (max-width: 1100px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    padding: 28px 24px;
+    border-right: 1.5px solid var(--c-line);
+    background: var(--c-paper);
+    overflow-y: auto;
+  }
+
+  .panel.right {
+    border-right: none;
+    border-left: 1.5px solid var(--c-line);
+  }
+
+  @media (max-width: 1100px) {
+    .panel, .panel.right {
+      border-right: none;
+      border-bottom: 1.5px solid var(--c-line);
+      border-left: none;
+    }
+  }
+
+  .panel-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .panel-sub {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: 20px;
+  }
+
+  /* Upload */
+  .upload-zone {
+    border: 1.5px dashed var(--c-line);
+    border-radius: 4px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    background: var(--c-bg);
+  }
+
+  .upload-zone:hover {
+    background: var(--c-accent-2);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--c-line);
+  }
+
+  .upload-zone.has-file {
+    background: var(--c-accent-2);
+  }
+
+  .upload-zone input[type=file] { display: none; }
+
+  .upload-zone .icon {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .upload-zone .label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .upload-zone .hint {
+    font-size: 10px;
+    color: var(--c-muted);
+    margin-top: 6px;
+    text-transform: none;
+    letter-spacing: 0.04em;
+  }
+
+  /* Section heading */
+  .section {
+    margin-top: 32px;
+  }
+
+  .section-label {
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--c-line);
+    opacity: 0.3;
+  }
+
+  /* Palette swatches */
+  .palettes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .palette {
+    border: 1.5px solid var(--c-line);
+    padding: 10px;
+    cursor: pointer;
+    background: var(--c-paper);
+    transition: transform 0.15s;
+    border-radius: 3px;
+  }
+
+  .palette:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--c-line);
+  }
+
+  .palette.active {
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+
+  .palette .swatches {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .palette .sw {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--c-line);
+  }
+
+  .palette .name {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Sticker grid */
+  .stickers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .sticker-btn {
+    aspect-ratio: 1;
+    border: 1.5px solid var(--c-line);
+    background: var(--c-bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: all 0.15s;
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .sticker-btn:hover {
+    background: var(--c-accent-2);
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--c-line);
+  }
+
+  .sticker-btn:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  .sticker-btn svg { width: 100%; height: 100%; }
+
+  /* Canvas area */
+  .canvas-area {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    background: var(--c-bg);
+    position: relative;
+  }
+
+  .canvas-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--c-accent-2) 0%, transparent 1px),
+      radial-gradient(circle at 70% 60%, var(--c-accent-1) 0%, transparent 1px),
+      radial-gradient(circle at 40% 80%, var(--c-accent-3) 0%, transparent 1px);
+    background-size: 60px 60px, 80px 80px, 100px 100px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .canvas-frame {
+    position: relative;
+    background: var(--c-paper);
+    border: 1.5px solid var(--c-line);
+    box-shadow: 8px 8px 0 var(--c-line);
+    aspect-ratio: 1;
+    width: min(560px, 100%);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  #stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #baseImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    color: var(--c-muted);
+  }
+
+  .empty-state .big {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: var(--c-ink);
+  }
+
+  .empty-state .sm {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .placed-sticker {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .placed-sticker svg {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    filter: drop-shadow(2px 3px 4px rgba(0,0,0,0.18));
+  }
+
+  .placed-sticker.selected {
+    outline: 2px dashed var(--c-accent-3);
+    outline-offset: 4px;
+  }
+
+  .sticker-handle {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: var(--c-paper);
+    border: 1.5px solid var(--c-line);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .placed-sticker.selected .sticker-handle { display: flex; }
+
+  .handle-delete {
+    top: -10px;
+    right: -10px;
+    background: var(--c-accent-1);
+    color: var(--c-paper);
+  }
+
+  .handle-resize {
+    bottom: -10px;
+    right: -10px;
+    cursor: nwse-resize;
+    background: var(--c-accent-3);
+    color: var(--c-paper);
+  }
+
+  .handle-rotate {
+    top: -10px;
+    left: -10px;
+    background: var(--c-accent-2);
+    cursor: grab;
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  button.btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border: 1.5px solid var(--c-line);
+    background: var(--c-paper);
+    color: var(--c-ink);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 3px;
+  }
+
+  button.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--c-line);
+  }
+
+  button.btn:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  button.btn.primary {
+    background: var(--c-ink);
+    color: var(--c-paper);
+  }
+
+  button.btn.accent {
+    background: var(--c-accent-1);
+    color: var(--c-paper);
+    border-color: var(--c-line);
+  }
+
+  button.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  button.btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Right panel: gallery / output */
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gallery-empty {
+    border: 1.5px dashed var(--c-line);
+    padding: 24px 12px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    border-radius: 3px;
+  }
+
+  .gallery-item {
+    position: relative;
+    border: 1.5px solid var(--c-line);
+    background: var(--c-bg);
+    overflow: hidden;
+    border-radius: 3px;
+    /* checker pattern so transparent cutouts read as cutouts */
+    background-image:
+      linear-gradient(45deg, #d8cfc2 25%, transparent 25%),
+      linear-gradient(-45deg, #d8cfc2 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #d8cfc2 75%),
+      linear-gradient(-45deg, transparent 75%, #d8cfc2 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    display: block;
+  }
+
+  .gallery-item .gi-actions {
+    display: flex;
+    gap: 0;
+    border-top: 1.5px solid var(--c-line);
+  }
+
+  .gallery-item .gi-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 0;
+    padding: 8px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--c-paper);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .gallery-item .gi-actions button:hover {
+    background: var(--c-accent-2);
+  }
+
+  .gallery-item .gi-actions button + button {
+    border-left: 1.5px solid var(--c-line);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--c-ink);
+    color: var(--c-paper);
+    padding: 12px 20px;
+    border-radius: 3px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: transform 0.3s;
+    z-index: 2000;
+    border: 1.5px solid var(--c-line);
+    box-shadow: 4px 4px 0 var(--c-accent-1);
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Helper note */
+  .help-note {
+    font-size: 10.5px;
+    color: var(--c-muted);
+    line-height: 1.6;
+    padding: 12px;
+    background: var(--c-bg);
+    border-left: 2px solid var(--c-accent-1);
+    margin-top: 16px;
+  }
+
+  .help-note strong {
+    color: var(--c-ink);
+    font-weight: 500;
+  }
+
+  /* Toggle */
+  .toggle-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-row input { display: none; }
+  .toggle-track {
+    width: 40px;
+    height: 22px;
+    border: 1.5px solid var(--c-line);
+    border-radius: 11px;
+    background: var(--c-bg);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    margin-top: 2px;
+  }
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--c-line);
+    border-radius: 50%;
+    background: var(--c-paper);
+    transition: transform 0.2s;
+  }
+  .toggle-row input:checked + .toggle-track {
+    background: var(--c-accent-1);
+  }
+  .toggle-row input:checked + .toggle-track .toggle-thumb {
+    transform: translateX(18px);
+    background: var(--c-paper);
+  }
+  .toggle-text {
+    font-size: 11px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .toggle-text strong {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .toggle-text em {
+    font-style: italic;
+    font-size: 10px;
+    color: var(--c-muted);
+    line-height: 1.4;
+  }
+
+  .cutout-status {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--c-bg);
+    border: 1.5px solid var(--c-line);
+    border-radius: 3px;
+    display: none;
+  }
+  .cutout-status.show { display: block; }
+  .cutout-status.ready {
+    background: var(--c-accent-2);
+    color: var(--c-ink);
+  }
+  .cutout-status.error {
+    background: var(--c-accent-1);
+    color: var(--c-paper);
+  }
+
+  /* Footer */
+  footer {
+    padding: 16px 32px;
+    border-top: 1.5px solid var(--c-line);
+    background: var(--c-paper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer .marquee {
+    overflow: hidden;
+    flex: 1;
+    margin: 0 16px;
+  }
+
+  footer .marquee-inner {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll 28s linear infinite;
+  }
+
+  footer .marquee-inner span {
+    margin: 0 24px;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Stage-relative drag overlay */
+  .canvas-frame.drag-over {
+    outline: 3px solid var(--c-accent-1);
+    outline-offset: -3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="eyebrow">Issue 01 / Studio Edition</span>
+    <h1><span style="font-style:italic">Courtney's</span> <span class="alt">31st</span> <span class="star">✦</span> B-Day <span style="font-style:italic">Sticker Studio</span></h1>
+  </div>
+  <div class="meta">
+    <span class="num" id="stickerCount">00</span>
+    Stickers placed<br>
+    Drag · Resize · Save
+  </div>
+</header>
+
+<main>
+  <!-- LEFT PANEL: Upload + palette -->
+  <aside class="panel left">
+    <div class="panel-title">01 — Setup</div>
+    <div class="panel-sub">Upload & Palette</div>
+
+    <label class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="image/*">
+      <div class="icon">+</div>
+      <div class="label">Upload photo</div>
+      <div class="hint">jpg, png, heic — stays on your device</div>
+    </label>
+
+    <div class="section">
+      <div class="section-label">Color scheme</div>
+      <div class="palettes" id="palettes"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Sticker output</div>
+      <label class="toggle-row">
+        <input type="checkbox" id="cutoutToggle" checked>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-text">
+          <strong>White-border cutout</strong>
+          <em>Isolates you + adds the iPhone-style sticker outline</em>
+        </span>
+      </label>
+      <div id="cutoutStatus" class="cutout-status"></div>
+    </div>
+
+    <div class="help-note">
+      <strong>iPhone-ready:</strong> with white-border cutout on, just AirDrop or save the PNG to your iPhone, open in Photos, long-press the subject → <em>Add Sticker</em>. The clean outline makes detection easy.
+    </div>
+  </aside>
+
+  <!-- CENTER: Canvas -->
+  <section class="canvas-area">
+    <div class="canvas-frame" id="canvasFrame">
+      <img id="baseImage" alt="" style="display:none">
+      <div id="stage"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="big">Hi.</div>
+        <div class="sm">Upload a photo to begin →</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="clearBtn" disabled>↺ Clear stickers</button>
+      <button class="btn primary" id="saveBtn" disabled>↓ Save to gallery</button>
+      <button class="btn accent" id="downloadBtn" disabled>⬇ Download PNG</button>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: stickers + gallery -->
+  <aside class="panel right">
+    <div class="panel-title">02 — Stickers</div>
+    <div class="panel-sub">Tap to add</div>
+
+    <div class="stickers" id="stickerGrid"></div>
+
+    <div class="section">
+      <div class="section-label">Saved gallery</div>
+      <div class="gallery" id="gallery">
+        <div class="gallery-empty" id="galleryEmpty">No saves yet</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>Made for birthdays.</span>
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>★ 31</span><span>★ Hugo Spritz</span><span>★ Disco Ball</span><span>★ Vinyl</span><span>★ Champagne</span><span>★ Martini</span><span>★ Sunglasses</span><span>★ Butterfly</span><span>★ Scarf</span><span>★ Bow</span><span>★ Cigarette</span><span>★ Donkey</span><span>★ Cake</span><span>★ Confetti</span><span>★ Balloons</span><span>★ Hats</span><span>★ Crown</span><span>★ Gifts</span>
+      <span>★ 31</span><span>★ Hugo Spritz</span><span>★ Disco Ball</span><span>★ Vinyl</span><span>★ Champagne</span><span>★ Martini</span><span>★ Sunglasses</span><span>★ Butterfly</span><span>★ Scarf</span><span>★ Bow</span><span>★ Cigarette</span><span>★ Donkey</span><span>★ Cake</span><span>★ Confetti</span><span>★ Balloons</span><span>★ Hats</span><span>★ Crown</span><span>★ Gifts</span>
+    </div>
+  </div>
+  <span>v1.0 · local only</span>
+</footer>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script type="module">
+import { removeBackground } from '@imgly/background-removal';
+
+/* ============================================
+   PALETTES
+   ============================================ */
+const palettes = [
+  { id: 'champagne', name: 'Champagne', colors: ['#e8c4a0', '#f5e6d3', '#d4a574', '#3a2e26'] },
+  { id: 'rosewater', name: 'Rosewater', colors: ['#e8b4b8', '#f5d5d8', '#c98a8e', '#3d2a2c'] },
+  { id: 'sage',      name: 'Sage',      colors: ['#a8b89c', '#d4dbc8', '#7a8c6e', '#2c3528'] },
+  { id: 'lavender',  name: 'Lavender',  colors: ['#bca6c9', '#dccfe2', '#8a719d', '#2e2535'] },
+  { id: 'pearl',     name: 'Pearl',     colors: ['#d6c9b8', '#ebe2d2', '#a89479', '#2f2820'] },
+  { id: 'dusk',      name: 'Dusk',      colors: ['#b5a8c0', '#cfc4d4', '#7e6f88', '#2a2530'] },
+  { id: 'peach',     name: 'Peach',     colors: ['#e8b89c', '#f5d8c4', '#c98763', '#3a2820'] },
+  { id: 'mist',      name: 'Mist',      colors: ['#a8b5b8', '#d2dcde', '#728285', '#252e30'] },
+];
+
+let currentPalette = palettes[0];
+
+/* ============================================
+   STICKERS — generated SVG using palette colors
+   Each takes (p) = palette colors and returns SVG markup string
+   p[0]=primary  p[1]=secondary  p[2]=tertiary  p[3]=ink
+   ============================================ */
+const stickers = {
+  cake: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- candle flame -->
+    <ellipse cx="50" cy="10" rx="3" ry="6" fill="${p[1]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <ellipse cx="50" cy="11" rx="1.5" ry="3" fill="${p[0]}"/>
+    <!-- candle -->
+    <rect x="48" y="16" width="4" height="14" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <line x1="48" y1="22" x2="52" y2="22" stroke="${p[3]}" stroke-width="0.8"/>
+    <!-- top tier with frosting drip -->
+    <path d="M 32 32 L 68 32 L 68 48 L 32 48 Z" fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 32 38 Q 38 42 44 38 Q 50 34 56 38 Q 62 42 68 38" fill="none" stroke="${p[1]}" stroke-width="2"/>
+    <!-- middle plate -->
+    <rect x="28" y="48" width="44" height="4" fill="${p[3]}" rx="1"/>
+    <!-- bottom tier -->
+    <rect x="22" y="52" width="56" height="22" rx="2" fill="${p[1]}" stroke="${p[3]}" stroke-width="2"/>
+    <circle cx="32" cy="63" r="2" fill="${p[0]}"/>
+    <circle cx="42" cy="60" r="2" fill="${p[2]}"/>
+    <circle cx="52" cy="64" r="2" fill="${p[0]}"/>
+    <circle cx="62" cy="61" r="2" fill="${p[2]}"/>
+    <circle cx="70" cy="65" r="2" fill="${p[0]}"/>
+    <!-- bottom plate -->
+    <ellipse cx="50" cy="76" rx="32" ry="3" fill="${p[3]}"/>
+    <ellipse cx="50" cy="74" rx="32" ry="3" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+  </svg>`,
+
+  balloon: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="35" cy="35" rx="18" ry="22" fill="${p[0]}" stroke="${p[3]}" stroke-width="2"/>
+    <ellipse cx="29" cy="28" rx="4" ry="6" fill="${p[1]}" opacity="0.5"/>
+    <polygon points="32,57 38,57 35,62" fill="${p[3]}"/>
+    <ellipse cx="65" cy="45" rx="14" ry="17" fill="${p[1]}" stroke="${p[3]}" stroke-width="2"/>
+    <ellipse cx="61" cy="40" rx="3" ry="4.5" fill="${p[0]}" opacity="0.5"/>
+    <polygon points="63,62 67,62 65,66" fill="${p[3]}"/>
+    <path d="M 35 62 Q 40 75 50 80 Q 60 85 65 66" fill="none" stroke="${p[3]}" stroke-width="1.2"/>
+    <!-- knot -->
+    <circle cx="50" cy="80" r="2" fill="${p[3]}"/>
+  </svg>`,
+
+  confetti: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="15" y="20" width="6" height="12" fill="${p[0]}" stroke="${p[3]}" stroke-width="1" transform="rotate(20 18 26)"/>
+    <rect x="78" y="18" width="5" height="10" fill="${p[1]}" stroke="${p[3]}" stroke-width="1" transform="rotate(-30 80 23)"/>
+    <rect x="48" y="12" width="6" height="14" fill="${p[2]}" stroke="${p[3]}" stroke-width="1" transform="rotate(45 51 19)"/>
+    <circle cx="30" cy="60" r="4" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="72" cy="55" r="3.5" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="50" cy="75" r="3" fill="${p[2]}" stroke="${p[3]}" stroke-width="1"/>
+    <path d="M 20 45 L 24 49 L 22 53 L 18 49 Z" fill="${p[2]}" stroke="${p[3]}" stroke-width="1"/>
+    <path d="M 82 70 L 86 74 L 84 78 L 80 74 Z" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <path d="M 60 40 L 64 36 L 68 40 L 64 44 Z" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <line x1="40" y1="30" x2="46" y2="36" stroke="${p[3]}" stroke-width="2" stroke-linecap="round"/>
+    <line x1="65" y1="82" x2="71" y2="88" stroke="${p[3]}" stroke-width="2" stroke-linecap="round"/>
+    <line x1="12" y1="78" x2="20" y2="76" stroke="${p[0]}" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="86" y1="42" x2="92" y2="38" stroke="${p[1]}" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`,
+
+  partyHat: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- pom pom -->
+    <circle cx="50" cy="14" r="6" fill="${p[1]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <circle cx="47" cy="11" r="2" fill="${p[2]}"/>
+    <circle cx="52" cy="13" r="1.5" fill="${p[0]}"/>
+    <!-- hat -->
+    <polygon points="50,20 25,80 75,80" fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- stripes -->
+    <path d="M 35 56 L 65 56" stroke="${p[1]}" stroke-width="3" fill="none"/>
+    <path d="M 30 68 L 70 68" stroke="${p[2]}" stroke-width="3" fill="none"/>
+    <path d="M 40 44 L 60 44" stroke="${p[2]}" stroke-width="2" fill="none"/>
+    <!-- dots -->
+    <circle cx="42" cy="38" r="1.5" fill="${p[1]}"/>
+    <circle cx="56" cy="50" r="1.5" fill="${p[1]}"/>
+    <circle cx="46" cy="62" r="1.5" fill="${p[0]}"/>
+    <!-- band -->
+    <ellipse cx="50" cy="80" rx="25" ry="3" fill="${p[3]}"/>
+    <ellipse cx="50" cy="79" rx="25" ry="3" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+  </svg>`,
+
+  crown: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 15 70 L 20 35 L 35 55 L 50 25 L 65 55 L 80 35 L 85 70 Z"
+          fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="15" y="68" width="70" height="8" fill="${p[0]}" stroke="${p[3]}" stroke-width="2"/>
+    <circle cx="20" cy="35" r="3.5" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <circle cx="50" cy="25" r="4" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <circle cx="80" cy="35" r="3.5" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <circle cx="30" cy="72" r="2" fill="${p[2]}"/>
+    <circle cx="50" cy="72" r="2.5" fill="${p[3]}"/>
+    <circle cx="70" cy="72" r="2" fill="${p[2]}"/>
+  </svg>`,
+
+  sparkle: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 50 10 L 55 45 L 90 50 L 55 55 L 50 90 L 45 55 L 10 50 L 45 45 Z"
+          fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="50" cy="50" r="6" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <path d="M 25 25 L 28 35 L 35 28 Z" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <path d="M 75 70 L 72 80 L 80 75 Z" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+  </svg>`,
+
+  gift: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- bow -->
+    <path d="M 30 28 Q 25 18 35 18 Q 45 18 50 28 Q 55 18 65 18 Q 75 18 70 28 Z"
+          fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="28" rx="4" ry="3" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <!-- box -->
+    <rect x="20" y="32" width="60" height="50" fill="${p[0]}" stroke="${p[3]}" stroke-width="2"/>
+    <rect x="46" y="32" width="8" height="50" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <line x1="20" y1="48" x2="80" y2="48" stroke="${p[3]}" stroke-width="1.5"/>
+    <!-- pattern -->
+    <circle cx="32" cy="62" r="2" fill="${p[1]}" opacity="0.7"/>
+    <circle cx="68" cy="68" r="2" fill="${p[1]}" opacity="0.7"/>
+    <circle cx="36" cy="76" r="1.5" fill="${p[2]}" opacity="0.7"/>
+    <circle cx="64" cy="56" r="1.5" fill="${p[2]}" opacity="0.7"/>
+  </svg>`,
+
+  banner: (p) => `<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 10 20 Q 60 5 110 20" fill="none" stroke="${p[3]}" stroke-width="1.5"/>
+    <g>
+      <polygon points="14,18 22,18 18,32" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="28,16 36,16 32,30" fill="${p[1]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="42,14 50,14 46,28" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="56,13 64,13 60,27" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="70,14 78,14 74,28" fill="${p[1]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="84,16 92,16 88,30" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="98,18 106,18 102,32" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    <text x="60" y="58" text-anchor="middle" fill="${p[3]}" font-family="Fraunces, serif" font-style="italic" font-weight="600" font-size="18">hooray!</text>
+  </svg>`,
+
+  hbd: (p) => `<svg viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="10" width="148" height="40" rx="4" fill="${p[2]}" stroke="${p[3]}" stroke-width="2"/>
+    <rect x="2" y="14" width="148" height="40" rx="4" fill="${p[0]}" stroke="${p[3]}" stroke-width="2"/>
+    <text x="76" y="40" text-anchor="middle" fill="${p[3]}" font-family="Fraunces, serif" font-style="italic" font-weight="700" font-size="22">Happy 31st!</text>
+  </svg>`,
+
+  star: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,8 61,38 93,38 67,57 77,88 50,69 23,88 33,57 7,38 39,38"
+             fill="${p[1]}" stroke="${p[3]}" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="50,22 56,40 75,40 60,52 65,72 50,60 35,72 40,52 25,40 44,40"
+             fill="${p[0]}" opacity="0.8"/>
+  </svg>`,
+
+  heart: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 50 82 C 30 65 12 52 12 35 C 12 22 22 12 35 12 C 42 12 47 16 50 22 C 53 16 58 12 65 12 C 78 12 88 22 88 35 C 88 52 70 65 50 82 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="35" cy="28" rx="6" ry="4" fill="${p[1]}" opacity="0.6"/>
+  </svg>`,
+
+  cupcake: (p) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- candle flame -->
+    <ellipse cx="50" cy="10" rx="2.5" ry="4.5" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- candle -->
+    <rect x="48.5" y="14" width="3" height="10" fill="${p[2]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- frosting swirl -->
+    <path d="M 25 48 Q 28 28 50 28 Q 72 28 75 48 Q 70 56 50 56 Q 30 56 25 48 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2"/>
+    <path d="M 30 44 Q 38 36 50 36 Q 62 36 70 44" fill="none" stroke="${p[3]}" stroke-width="1" opacity="0.5"/>
+    <!-- sprinkles -->
+    <circle cx="38" cy="40" r="1.5" fill="${p[2]}"/>
+    <circle cx="55" cy="38" r="1.5" fill="${p[1]}"/>
+    <circle cx="62" cy="44" r="1.5" fill="${p[2]}"/>
+    <circle cx="44" cy="46" r="1.2" fill="${p[1]}"/>
+    <!-- cupcake liner -->
+    <path d="M 30 56 L 35 88 L 65 88 L 70 56 Z" fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="42" y1="60" x2="40" y2="86" stroke="${p[3]}" stroke-width="1.5"/>
+    <line x1="50" y1="60" x2="50" y2="88" stroke="${p[3]}" stroke-width="1.5"/>
+    <line x1="58" y1="60" x2="60" y2="86" stroke="${p[3]}" stroke-width="1.5"/>
+  </svg>`,
+
+  thirtyOne: (p) => `<svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- main medallion circle -->
+    <circle cx="70" cy="58" r="42" fill="${p[1]}" stroke="${p[3]}" stroke-width="2"/>
+    <circle cx="70" cy="58" r="42" fill="none" stroke="${p[3]}" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>
+    <!-- inner badge -->
+    <circle cx="70" cy="58" r="34" fill="${p[2]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- "31" -->
+    <text x="70" y="76" text-anchor="middle" fill="${p[3]}"
+          font-family="Fraunces, serif" font-style="italic" font-weight="900" font-size="48"
+          letter-spacing="-2">31</text>
+    <!-- BIRTHDAY arc text along the top inside the badge -->
+    <defs>
+      <path id="bdayArc" d="M 42 58 A 28 28 0 0 1 98 58" fill="none"/>
+    </defs>
+    <text fill="${p[3]}" font-family="DM Mono, monospace" font-size="6.5" letter-spacing="3" font-weight="500">
+      <textPath href="#bdayArc" startOffset="50%" text-anchor="middle">BIRTHDAY</textPath>
+    </text>
+    <!-- decorative star -->
+    <circle cx="70" cy="44" r="1.8" fill="${p[3]}"/>
+    <!-- sparkles around the medallion -->
+    <path d="M 18 38 L 21 44 L 27 41 L 21 38 L 24 32 Z" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <path d="M 118 78 L 121 84 L 127 81 L 121 78 L 124 72 Z" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="20" cy="76" r="2.5" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="120" cy="36" r="2.5" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+  </svg>`,
+
+  hugoSpritz: (p) => `<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+    <!-- mint leaves up top -->
+    <g>
+      <path d="M 35 16 Q 28 10 32 22 Q 38 24 42 18 Q 40 14 35 16 Z"
+            fill="#7cc88a" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 35 16 L 40 22" stroke="${p[3]}" stroke-width="1" fill="none"/>
+      <path d="M 58 13 Q 52 8 56 19 Q 62 22 66 15 Q 64 11 58 13 Z"
+            fill="#9dd8a8" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 58 13 L 62 18" stroke="${p[3]}" stroke-width="1" fill="none"/>
+      <path d="M 48 10 Q 42 4 46 16 Q 52 18 56 11 Q 54 7 48 10 Z"
+            fill="#7cc88a" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 48 10 L 52 15" stroke="${p[3]}" stroke-width="1" fill="none"/>
+    </g>
+    <!-- straw -->
+    <rect x="62" y="14" width="3" height="50" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.2" transform="rotate(8 63 39)"/>
+    <!-- wine glass bowl -->
+    <path d="M 22 28 Q 22 70 50 78 Q 78 70 78 28 Z"
+          fill="#cfe9d4" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round" opacity="0.92"/>
+    <!-- liquid surface line -->
+    <path d="M 23 32 Q 50 38 77 32" fill="none" stroke="${p[3]}" stroke-width="1" opacity="0.5"/>
+    <!-- ice cubes -->
+    <rect x="32" y="40" width="10" height="10" rx="1.5" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.2" opacity="0.85" transform="rotate(15 37 45)"/>
+    <rect x="50" y="44" width="9" height="9" rx="1.5" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.2" opacity="0.85" transform="rotate(-10 54 48)"/>
+    <rect x="42" y="56" width="9" height="9" rx="1.5" fill="${p[2]}" stroke="${p[3]}" stroke-width="1.2" opacity="0.85" transform="rotate(25 46 60)"/>
+    <!-- bubbles -->
+    <circle cx="36" cy="68" r="1.5" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="58" cy="60" r="1.2" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="48" cy="72" r="1.8" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="64" cy="70" r="1" fill="${p[3]}" opacity="0.4"/>
+    <!-- mint sprig in glass -->
+    <path d="M 28 30 Q 32 38 30 46" fill="none" stroke="#3d7a48" stroke-width="1.5"/>
+    <ellipse cx="29" cy="34" rx="2.5" ry="3.5" fill="#7cc88a" stroke="${p[3]}" stroke-width="1" transform="rotate(-30 29 34)"/>
+    <ellipse cx="32" cy="42" rx="2" ry="3" fill="#9dd8a8" stroke="${p[3]}" stroke-width="1" transform="rotate(20 32 42)"/>
+    <!-- stem -->
+    <line x1="50" y1="78" x2="50" y2="108" stroke="${p[3]}" stroke-width="2.5"/>
+    <!-- base -->
+    <ellipse cx="50" cy="112" rx="20" ry="3" fill="${p[3]}"/>
+    <ellipse cx="50" cy="110" rx="20" ry="4" fill="${p[1]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- sparkle -->
+    <path d="M 82 50 L 84 55 L 89 56 L 84 58 L 82 63 L 80 58 L 75 56 L 80 55 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="0.8"/>
+  </svg>`,
+
+  cigarette: (p) => `<svg viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg">
+    <!-- smoke curl, drawn first so cigarette sits on top -->
+    <path d="M 28 38 Q 22 28 30 22 Q 38 16 32 8 Q 28 4 24 6"
+          fill="none" stroke="${p[3]}" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 36 36 Q 42 28 38 22 Q 34 16 42 12"
+          fill="none" stroke="${p[3]}" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+    <circle cx="24" cy="6" r="2.5" fill="${p[3]}" opacity="0.35"/>
+    <circle cx="42" cy="12" r="1.8" fill="${p[3]}" opacity="0.35"/>
+    <!-- main cigarette body (white paper) -->
+    <rect x="32" y="40" width="78" height="11" fill="#fafafa" stroke="${p[3]}" stroke-width="2"/>
+    <!-- filter (tan/orange) -->
+    <rect x="106" y="40" width="22" height="11" fill="${p[2]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- filter dots -->
+    <circle cx="111" cy="44" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="115" cy="44" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="119" cy="44" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="123" cy="44" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="111" cy="47" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="115" cy="47" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="119" cy="47" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <circle cx="123" cy="47" r="0.8" fill="${p[3]}" opacity="0.5"/>
+    <!-- filter band -->
+    <line x1="106" y1="40" x2="106" y2="51" stroke="${p[3]}" stroke-width="2"/>
+    <!-- ember/ash at the tip -->
+    <rect x="22" y="40" width="10" height="11" fill="#888" stroke="${p[3]}" stroke-width="2"/>
+    <rect x="14" y="40" width="8" height="11" fill="${p[0]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- glow -->
+    <circle cx="14" cy="45.5" r="6" fill="${p[1]}" opacity="0.5"/>
+    <circle cx="14" cy="45.5" r="3" fill="${p[0]}" opacity="0.7"/>
+  </svg>`,
+
+  donkey: (p) => `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- ears (back layer) -->
+    <ellipse cx="32" cy="26" rx="7" ry="16" fill="${p[2]}" stroke="${p[3]}" stroke-width="2" transform="rotate(-15 32 26)"/>
+    <ellipse cx="32" cy="26" rx="3" ry="10" fill="${p[0]}" opacity="0.6" transform="rotate(-15 32 26)"/>
+    <ellipse cx="68" cy="26" rx="7" ry="16" fill="${p[2]}" stroke="${p[3]}" stroke-width="2" transform="rotate(15 68 26)"/>
+    <ellipse cx="68" cy="26" rx="3" ry="10" fill="${p[0]}" opacity="0.6" transform="rotate(15 68 26)"/>
+    <!-- party hat sitting on top of the head, between the ears -->
+    <polygon points="42,28 50,4 58,28" fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="46" y1="16" x2="54" y2="16" stroke="${p[1]}" stroke-width="1.5"/>
+    <line x1="44" y1="22" x2="56" y2="22" stroke="${p[2]}" stroke-width="1.5"/>
+    <!-- pom pom on top -->
+    <circle cx="50" cy="4" r="3" fill="${p[1]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <!-- mane tuft peeking from under the hat -->
+    <path d="M 44 28 Q 47 22 50 26 Q 53 22 56 28"
+          fill="${p[3]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- head (rounded top, narrowing to muzzle) -->
+    <path d="M 25 52 Q 25 32 50 30 Q 75 32 75 52 Q 75 67 70 74 L 65 90 Q 65 98 50 98 Q 35 98 35 90 L 30 74 Q 25 67 25 52 Z"
+          fill="${p[2]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- lighter muzzle area -->
+    <ellipse cx="50" cy="86" rx="14" ry="12" fill="#e8d4b8" stroke="${p[3]}" stroke-width="1.5"/>
+    <!-- nostrils -->
+    <ellipse cx="44" cy="85" rx="1.8" ry="2.5" fill="${p[3]}"/>
+    <ellipse cx="56" cy="85" rx="1.8" ry="2.5" fill="${p[3]}"/>
+    <!-- mouth -->
+    <path d="M 44 93 Q 50 96 56 93" fill="none" stroke="${p[3]}" stroke-width="2" stroke-linecap="round"/>
+    <!-- eyes -->
+    <ellipse cx="40" cy="60" rx="3.5" ry="4" fill="#fff" stroke="${p[3]}" stroke-width="1.5"/>
+    <ellipse cx="60" cy="60" rx="3.5" ry="4" fill="#fff" stroke="${p[3]}" stroke-width="1.5"/>
+    <circle cx="40" cy="61" r="2" fill="${p[3]}"/>
+    <circle cx="60" cy="61" r="2" fill="${p[3]}"/>
+    <circle cx="40.6" cy="60.2" r="0.7" fill="#fff"/>
+    <circle cx="60.6" cy="60.2" r="0.7" fill="#fff"/>
+    <!-- eyelashes -->
+    <line x1="37" y1="56" x2="36" y2="54" stroke="${p[3]}" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="40" y1="55" x2="40" y2="53" stroke="${p[3]}" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="60" y1="55" x2="60" y2="53" stroke="${p[3]}" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="63" y1="56" x2="64" y2="54" stroke="${p[3]}" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- subtle cheek blush -->
+    <ellipse cx="32" cy="76" rx="4" ry="3" fill="${p[0]}" opacity="0.3"/>
+    <ellipse cx="68" cy="76" rx="4" ry="3" fill="${p[0]}" opacity="0.3"/>
+  </svg>`,
+
+  discoBall: (p) => `<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- hanging string -->
+    <line x1="50" y1="6" x2="50" y2="20" stroke="${p[3]}" stroke-width="1.5"/>
+    <!-- top cap -->
+    <rect x="44" y="20" width="12" height="6" rx="1" fill="${p[3]}"/>
+    <rect x="46" y="18" width="8" height="3" fill="${p[2]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- ball -->
+    <circle cx="50" cy="60" r="34" fill="${p[2]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- mirror grid -->
+    <ellipse cx="50" cy="60" rx="34" ry="8" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.6"/>
+    <ellipse cx="50" cy="60" rx="34" ry="20" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.6"/>
+    <ellipse cx="50" cy="60" rx="34" ry="30" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.6"/>
+    <ellipse cx="50" cy="60" rx="8" ry="34" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.6"/>
+    <ellipse cx="50" cy="60" rx="20" ry="34" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.6"/>
+    <ellipse cx="50" cy="60" rx="30" ry="34" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.6"/>
+    <!-- mirror highlights -->
+    <rect x="32" y="40" width="6" height="6" fill="${p[1]}" opacity="0.9"/>
+    <rect x="56" y="44" width="5" height="5" fill="${p[0]}" opacity="0.9"/>
+    <rect x="42" y="52" width="6" height="6" fill="${p[1]}" opacity="0.7"/>
+    <rect x="62" y="58" width="5" height="5" fill="${p[1]}" opacity="0.8"/>
+    <rect x="36" y="66" width="5" height="5" fill="${p[0]}" opacity="0.8"/>
+    <rect x="54" y="72" width="6" height="6" fill="${p[1]}" opacity="0.9"/>
+    <rect x="40" y="78" width="4" height="4" fill="${p[0]}" opacity="0.7"/>
+    <!-- light rays -->
+    <path d="M 12 30 L 22 40" stroke="${p[1]}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 88 30 L 78 40" stroke="${p[1]}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 6 60 L 14 60" stroke="${p[0]}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 94 60 L 86 60" stroke="${p[0]}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 12 90 L 22 80" stroke="${p[1]}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 88 90 L 78 80" stroke="${p[1]}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 50 100 L 50 108" stroke="${p[0]}" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+
+  champagne: (p) => `<svg viewBox="0 0 80 130" xmlns="http://www.w3.org/2000/svg">
+    <!-- bubbles popping out top -->
+    <circle cx="30" cy="8" r="2" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="42" cy="4" r="2.5" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="52" cy="10" r="1.8" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="22" cy="14" r="1.5" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- flute outline -->
+    <path d="M 22 22 L 26 70 Q 26 80 40 80 Q 54 80 54 70 L 58 22 Z"
+          fill="#fef9e8" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+    <!-- liquid surface line -->
+    <path d="M 24 32 Q 40 35 56 32" fill="none" stroke="${p[3]}" stroke-width="1" opacity="0.5"/>
+    <!-- liquid (gold) -->
+    <path d="M 24 34 L 26 70 Q 26 80 40 80 Q 54 80 54 70 L 56 34 Z"
+          fill="${p[1]}" opacity="0.7"/>
+    <!-- bubbles inside -->
+    <circle cx="32" cy="50" r="1.5" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="44" cy="42" r="1.2" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="38" cy="60" r="1.8" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="48" cy="55" r="1" fill="${p[3]}" opacity="0.4"/>
+    <circle cx="34" cy="68" r="1.2" fill="${p[3]}" opacity="0.4"/>
+    <!-- stem -->
+    <line x1="40" y1="80" x2="40" y2="110" stroke="${p[3]}" stroke-width="2.5"/>
+    <!-- base -->
+    <ellipse cx="40" cy="114" rx="18" ry="3" fill="${p[3]}"/>
+    <ellipse cx="40" cy="112" rx="18" ry="3" fill="${p[2]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- sparkle -->
+    <path d="M 66 36 L 68 41 L 73 42 L 68 44 L 66 49 L 64 44 L 59 42 L 64 41 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="0.8"/>
+  </svg>`,
+
+  scarf: (p) => `<svg viewBox="0 0 110 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- back tail of scarf hanging down behind -->
+    <path d="M 60 50
+             C 64 70, 70 88, 72 108
+             L 84 108
+             C 82 88, 78 70, 74 50 Z"
+          fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- back tail stripes -->
+    <line x1="64" y1="68" x2="80" y2="68" stroke="${p[3]}" stroke-width="1.2" opacity="0.5"/>
+    <line x1="66" y1="86" x2="82" y2="86" stroke="${p[3]}" stroke-width="1.2" opacity="0.5"/>
+    <!-- back tail fringe -->
+    <line x1="73" y1="108" x2="73" y2="114" stroke="${p[3]}" stroke-width="1.2"/>
+    <line x1="76" y1="108" x2="76" y2="115" stroke="${p[3]}" stroke-width="1.2"/>
+    <line x1="79" y1="108" x2="79" y2="114" stroke="${p[3]}" stroke-width="1.2"/>
+    <line x1="82" y1="108" x2="82" y2="115" stroke="${p[3]}" stroke-width="1.2"/>
+
+    <!-- main wrap around neck (the loop) -->
+    <path d="M 18 32
+             C 18 24, 30 18, 55 18
+             C 80 18, 92 24, 92 32
+             C 92 42, 80 50, 70 50
+             L 40 50
+             C 30 50, 18 42, 18 32 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- subtle knit texture on the wrap -->
+    <path d="M 24 28 Q 36 24 50 26" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.35"/>
+    <path d="M 60 28 Q 76 24 88 30" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.35"/>
+    <path d="M 28 38 Q 44 34 60 36" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.3"/>
+    <path d="M 64 38 Q 78 36 86 40" fill="none" stroke="${p[3]}" stroke-width="0.8" opacity="0.3"/>
+
+    <!-- twist where the scarf crosses itself in front -->
+    <path d="M 36 44
+             C 38 50, 42 54, 50 56
+             C 58 54, 62 50, 64 44 Z"
+          fill="${p[2]}" stroke="${p[3]}" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="42" y1="50" x2="58" y2="50" stroke="${p[3]}" stroke-width="0.8" opacity="0.5"/>
+
+    <!-- front tail draped down and slightly out -->
+    <path d="M 36 50
+             C 30 70, 22 88, 18 108
+             L 30 108
+             C 32 88, 36 70, 44 52 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- front tail stripes (chunky knit pattern) -->
+    <line x1="22" y1="70" x2="36" y2="70" stroke="${p[3]}" stroke-width="1.2" opacity="0.5"/>
+    <line x1="20" y1="88" x2="34" y2="88" stroke="${p[3]}" stroke-width="1.2" opacity="0.5"/>
+    <!-- horizontal accent stripe -->
+    <path d="M 21 78 L 35 78" stroke="${p[1]}" stroke-width="3"/>
+    <path d="M 19 96 L 33 96" stroke="${p[1]}" stroke-width="3"/>
+    <!-- front tail fringe -->
+    <line x1="19" y1="108" x2="19" y2="115" stroke="${p[3]}" stroke-width="1.2"/>
+    <line x1="22" y1="108" x2="22" y2="116" stroke="${p[3]}" stroke-width="1.2"/>
+    <line x1="25" y1="108" x2="25" y2="114" stroke="${p[3]}" stroke-width="1.2"/>
+    <line x1="28" y1="108" x2="28" y2="115" stroke="${p[3]}" stroke-width="1.2"/>
+
+    <!-- shine highlight on the wrap -->
+    <path d="M 26 26 Q 40 22 56 24" fill="none" stroke="#fff" stroke-width="2" opacity="0.4" stroke-linecap="round"/>
+  </svg>`,
+
+  sunglasses: (p) => `<svg viewBox="0 0 130 70" xmlns="http://www.w3.org/2000/svg">
+    <!-- bridge -->
+    <path d="M 55 28 Q 65 22 75 28" fill="none" stroke="${p[3]}" stroke-width="3" stroke-linecap="round"/>
+    <!-- left lens -->
+    <path d="M 12 26 Q 12 16 24 16 L 50 16 Q 56 16 55 28 L 53 50 Q 52 58 42 58 L 24 58 Q 14 58 12 48 Z"
+          fill="${p[3]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- left lens shine -->
+    <path d="M 18 24 Q 24 20 32 22 L 30 32 Q 22 30 18 36 Z" fill="${p[1]}" opacity="0.8"/>
+    <ellipse cx="40" cy="44" rx="6" ry="3" fill="${p[0]}" opacity="0.5"/>
+    <!-- right lens -->
+    <path d="M 75 28 Q 74 16 80 16 L 106 16 Q 118 16 118 26 L 118 48 Q 116 58 106 58 L 88 58 Q 78 58 77 50 Z"
+          fill="${p[3]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- right lens shine -->
+    <path d="M 84 24 Q 90 20 98 22 L 96 32 Q 88 30 84 36 Z" fill="${p[1]}" opacity="0.8"/>
+    <ellipse cx="106" cy="44" rx="6" ry="3" fill="${p[0]}" opacity="0.5"/>
+    <!-- arms -->
+    <path d="M 12 28 L 4 24" stroke="${p[3]}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 118 28 L 126 24" stroke="${p[3]}" stroke-width="3" stroke-linecap="round"/>
+  </svg>`,
+
+  butterfly: (p) => `<svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+    <!-- top-left wing -->
+    <path d="M 50 45 Q 25 18 12 28 Q 4 36 14 48 Q 22 56 50 50 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="22" cy="34" r="3" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="32" cy="42" r="2" fill="${p[2]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- top-right wing -->
+    <path d="M 50 45 Q 75 18 88 28 Q 96 36 86 48 Q 78 56 50 50 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="78" cy="34" r="3" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+    <circle cx="68" cy="42" r="2" fill="${p[2]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- bottom-left wing -->
+    <path d="M 50 45 Q 30 78 18 70 Q 12 60 22 56 Q 36 50 50 50 Z"
+          fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="28" cy="64" r="2" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- bottom-right wing -->
+    <path d="M 50 45 Q 70 78 82 70 Q 88 60 78 56 Q 64 50 50 50 Z"
+          fill="${p[1]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="72" cy="64" r="2" fill="${p[0]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- body -->
+    <ellipse cx="50" cy="48" rx="3" ry="20" fill="${p[3]}"/>
+    <!-- antennae -->
+    <path d="M 48 28 Q 44 18 42 14" fill="none" stroke="${p[3]}" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 52 28 Q 56 18 58 14" fill="none" stroke="${p[3]}" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="42" cy="14" r="1.5" fill="${p[3]}"/>
+    <circle cx="58" cy="14" r="1.5" fill="${p[3]}"/>
+  </svg>`,
+
+  vinyl: (p) => `<svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <!-- record main disc -->
+    <circle cx="55" cy="55" r="48" fill="${p[3]}" stroke="${p[3]}" stroke-width="1"/>
+    <!-- subtle highlight crescent -->
+    <path d="M 18 32 A 48 48 0 0 1 50 8" fill="none" stroke="#fff" stroke-width="2" opacity="0.18"/>
+    <!-- groove rings -->
+    <circle cx="55" cy="55" r="44" fill="none" stroke="#000" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="55" cy="55" r="40" fill="none" stroke="#000" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="55" cy="55" r="36" fill="none" stroke="#000" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="55" cy="55" r="32" fill="none" stroke="#000" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="55" cy="55" r="28" fill="none" stroke="#000" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="55" cy="55" r="24" fill="none" stroke="#000" stroke-width="0.5" opacity="0.5"/>
+    <!-- center label -->
+    <circle cx="55" cy="55" r="18" fill="${p[0]}" stroke="${p[3]}" stroke-width="1.5"/>
+    <!-- label inner ring -->
+    <circle cx="55" cy="55" r="14" fill="none" stroke="${p[3]}" stroke-width="0.6" opacity="0.5"/>
+    <!-- label text accent (curved tick marks) -->
+    <circle cx="55" cy="42" r="0.8" fill="${p[3]}"/>
+    <circle cx="55" cy="68" r="0.8" fill="${p[3]}"/>
+    <circle cx="42" cy="55" r="0.8" fill="${p[3]}"/>
+    <circle cx="68" cy="55" r="0.8" fill="${p[3]}"/>
+    <!-- spindle hole -->
+    <circle cx="55" cy="55" r="2.5" fill="${p[3]}"/>
+    <circle cx="55" cy="55" r="1.2" fill="${p[2]}"/>
+    <!-- music notes flying off -->
+    <g transform="translate(82 18) rotate(20)">
+      <circle cx="0" cy="8" r="3" fill="${p[1]}" stroke="${p[3]}" stroke-width="1.2"/>
+      <line x1="3" y1="8" x2="3" y2="-4" stroke="${p[3]}" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 3 -4 Q 9 -3 8 3" fill="none" stroke="${p[3]}" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(96 36) rotate(-10)">
+      <circle cx="0" cy="6" r="2.2" fill="${p[1]}" stroke="${p[3]}" stroke-width="1"/>
+      <line x1="2.2" y1="6" x2="2.2" y2="-2" stroke="${p[3]}" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  martini: (p) => `<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- olive on toothpick -->
+    <line x1="65" y1="14" x2="38" y2="44" stroke="${p[3]}" stroke-width="1.5"/>
+    <ellipse cx="38" cy="44" rx="4" ry="3" fill="#7a9e3a" stroke="${p[3]}" stroke-width="1.5"/>
+    <ellipse cx="37" cy="43" rx="1.2" ry="0.8" fill="#c44" stroke="${p[3]}" stroke-width="0.6"/>
+    <!-- triangular glass bowl -->
+    <path d="M 18 26 L 82 26 L 50 70 Z"
+          fill="${p[2]}" fill-opacity="0.4" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <!-- liquid -->
+    <path d="M 22 30 L 78 30 L 50 68 Z"
+          fill="${p[1]}" opacity="0.75"/>
+    <!-- liquid surface -->
+    <line x1="22" y1="30" x2="78" y2="30" stroke="${p[3]}" stroke-width="1" opacity="0.4"/>
+    <!-- stem -->
+    <line x1="50" y1="70" x2="50" y2="100" stroke="${p[3]}" stroke-width="2.5"/>
+    <!-- base -->
+    <ellipse cx="50" cy="104" rx="20" ry="3" fill="${p[3]}"/>
+    <ellipse cx="50" cy="102" rx="20" ry="4" fill="${p[2]}" stroke="${p[3]}" stroke-width="2"/>
+    <!-- shine on glass -->
+    <path d="M 28 32 L 38 56" stroke="#fff" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+    <!-- sparkle -->
+    <path d="M 84 50 L 86 54 L 90 56 L 86 58 L 84 62 L 82 58 L 78 56 L 82 54 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="0.8"/>
+  </svg>`,
+
+  bow: (p) => `<svg viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg">
+    <!-- left loop -->
+    <path d="M 50 40 Q 30 18 14 28 Q 6 36 14 48 Q 30 58 50 40 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 22 30 Q 30 32 38 36" fill="none" stroke="${p[3]}" stroke-width="1" opacity="0.5"/>
+    <!-- right loop -->
+    <path d="M 50 40 Q 70 18 86 28 Q 94 36 86 48 Q 70 58 50 40 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 78 30 Q 70 32 62 36" fill="none" stroke="${p[3]}" stroke-width="1" opacity="0.5"/>
+    <!-- center knot -->
+    <ellipse cx="50" cy="40" rx="8" ry="10" fill="${p[1]}" stroke="${p[3]}" stroke-width="2"/>
+    <line x1="46" y1="32" x2="46" y2="48" stroke="${p[3]}" stroke-width="1" opacity="0.6"/>
+    <line x1="54" y1="32" x2="54" y2="48" stroke="${p[3]}" stroke-width="1" opacity="0.6"/>
+    <!-- ribbon tails -->
+    <path d="M 46 50 Q 38 64 32 74 L 40 74 Q 46 62 50 52 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 54 50 Q 62 64 68 74 L 60 74 Q 54 62 50 52 Z"
+          fill="${p[0]}" stroke="${p[3]}" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`,
+};
+
+/* ============================================
+   STATE
+   ============================================ */
+const state = {
+  imageLoaded: false,
+  placedStickers: [], // {id, type, x, y, w, h, rotation}
+  selectedId: null,
+  nextId: 1,
+  gallery: [],
+  cutoutDataURL: null, // background-removed version of the photo
+  cutoutLoading: false,
+  useCutout: true,
+};
+
+/* ============================================
+   ELEMENTS
+   ============================================ */
+const fileInput = document.getElementById('fileInput');
+const uploadZone = document.getElementById('uploadZone');
+const baseImage = document.getElementById('baseImage');
+const stage = document.getElementById('stage');
+const emptyState = document.getElementById('emptyState');
+const canvasFrame = document.getElementById('canvasFrame');
+const palettesEl = document.getElementById('palettes');
+const stickerGrid = document.getElementById('stickerGrid');
+const clearBtn = document.getElementById('clearBtn');
+const saveBtn = document.getElementById('saveBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const galleryEl = document.getElementById('gallery');
+const galleryEmpty = document.getElementById('galleryEmpty');
+const stickerCount = document.getElementById('stickerCount');
+const toast = document.getElementById('toast');
+const cutoutToggle = document.getElementById('cutoutToggle');
+const cutoutStatus = document.getElementById('cutoutStatus');
+
+/* ============================================
+   INIT
+   ============================================ */
+function init() {
+  renderPalettes();
+  renderStickerGrid();
+  bindEvents();
+}
+
+function renderPalettes() {
+  palettesEl.innerHTML = palettes.map(p => `
+    <div class="palette ${p.id === currentPalette.id ? 'active' : ''}" data-id="${p.id}">
+      <div class="swatches">
+        ${p.colors.map(c => `<div class="sw" style="background:${c}"></div>`).join('')}
+      </div>
+      <div class="name">${p.name}</div>
+    </div>
+  `).join('');
+
+  palettesEl.querySelectorAll('.palette').forEach(el => {
+    el.addEventListener('click', () => {
+      currentPalette = palettes.find(p => p.id === el.dataset.id);
+      renderPalettes();
+      renderStickerGrid();
+      // Re-render placed stickers with new palette
+      state.placedStickers.forEach(s => {
+        const node = document.querySelector(`[data-sticker-id="${s.id}"]`);
+        if (node) {
+          const inner = node.querySelector('.sticker-svg');
+          inner.innerHTML = stickers[s.type](currentPalette.colors);
+        }
+      });
+    });
+  });
+}
+
+function renderStickerGrid() {
+  stickerGrid.innerHTML = Object.keys(stickers).map(key => `
+    <button class="sticker-btn" data-sticker="${key}" title="${key}">
+      ${stickers[key](currentPalette.colors)}
+    </button>
+  `).join('');
+
+  stickerGrid.querySelectorAll('.sticker-btn').forEach(btn => {
+    btn.addEventListener('click', () => addSticker(btn.dataset.sticker));
+  });
+}
+
+function bindEvents() {
+  fileInput.addEventListener('change', handleFile);
+
+  // drag-drop on canvas
+  ['dragenter', 'dragover'].forEach(ev => {
+    canvasFrame.addEventListener(ev, e => {
+      e.preventDefault();
+      canvasFrame.classList.add('drag-over');
+    });
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    canvasFrame.addEventListener(ev, e => {
+      e.preventDefault();
+      canvasFrame.classList.remove('drag-over');
+    });
+  });
+  canvasFrame.addEventListener('drop', e => {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) loadImageFile(f);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    state.placedStickers = [];
+    stage.innerHTML = '';
+    updateUI();
+  });
+
+  saveBtn.addEventListener('click', saveToGallery);
+  downloadBtn.addEventListener('click', () => downloadCurrent());
+
+  cutoutToggle.addEventListener('change', () => {
+    state.useCutout = cutoutToggle.checked;
+  });
+
+  // Click outside deselects
+  canvasFrame.addEventListener('click', (e) => {
+    if (e.target === canvasFrame || e.target === stage || e.target === baseImage) {
+      deselectAll();
+    }
+  });
+
+  // Keyboard delete
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId !== null) {
+      const tag = document.activeElement?.tagName;
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        e.preventDefault();
+        deleteSticker(state.selectedId);
+      }
+    }
+  });
+}
+
+/* ============================================
+   FILE HANDLING
+   ============================================ */
+function handleFile(e) {
+  const f = e.target.files[0];
+  if (f) loadImageFile(f);
+}
+
+function loadImageFile(file) {
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    baseImage.src = ev.target.result;
+    baseImage.style.display = 'block';
+    emptyState.style.display = 'none';
+    state.imageLoaded = true;
+    state.cutoutDataURL = null;
+    uploadZone.classList.add('has-file');
+    uploadZone.querySelector('.label').textContent = 'Photo loaded ✓';
+    uploadZone.querySelector('.hint').textContent = file.name + ' — click to replace';
+    updateUI();
+    // kick off the cutout in the background
+    runCutout(ev.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function runCutout(dataURL) {
+  setStatus('Loading AI model (first time may take ~30s)...', '');
+  state.cutoutLoading = true;
+  try {
+    const blob = await (await fetch(dataURL)).blob();
+    setStatus('Isolating subject...', '');
+    const resultBlob = await removeBackground(blob, {
+      output: { format: 'image/png', quality: 0.95 },
+    });
+    state.cutoutDataURL = await blobToDataURL(resultBlob);
+    setStatus('Cutout ready ✓ — your sticker will have a clean white outline', 'ready');
+  } catch (err) {
+    console.error('Cutout failed:', err);
+    setStatus('Cutout failed — using full photo. Check internet?', 'error');
+    state.cutoutDataURL = null;
+  } finally {
+    state.cutoutLoading = false;
+  }
+}
+
+function blobToDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
+function setStatus(msg, cls) {
+  cutoutStatus.textContent = msg;
+  cutoutStatus.className = 'cutout-status show ' + (cls || '');
+}
+
+/* ============================================
+   STICKER PLACEMENT
+   ============================================ */
+function addSticker(type) {
+  if (!state.imageLoaded) {
+    showToast('Upload a photo first');
+    return;
+  }
+  const id = state.nextId++;
+  const s = {
+    id,
+    type,
+    x: 35 + Math.random() * 20, // % of canvas
+    y: 35 + Math.random() * 20,
+    w: 25, // % of canvas width
+    rotation: (Math.random() - 0.5) * 20,
+  };
+  state.placedStickers.push(s);
+  renderPlaced(s);
+  selectSticker(id);
+  updateUI();
+}
+
+function renderPlaced(s) {
+  const node = document.createElement('div');
+  node.className = 'placed-sticker';
+  node.dataset.stickerId = s.id;
+  node.style.left = s.x + '%';
+  node.style.top = s.y + '%';
+  node.style.width = s.w + '%';
+  node.style.transform = `rotate(${s.rotation}deg)`;
+
+  // Determine height ratio from svg viewBox
+  const svgStr = stickers[s.type](currentPalette.colors);
+  const m = svgStr.match(/viewBox="0 0 (\d+) (\d+)"/);
+  const ratio = m ? parseFloat(m[2]) / parseFloat(m[1]) : 1;
+  node.style.aspectRatio = `${1} / ${ratio}`;
+
+  node.innerHTML = `
+    <div class="sticker-svg" style="width:100%;height:100%">${svgStr}</div>
+    <div class="sticker-handle handle-delete" data-action="delete">×</div>
+    <div class="sticker-handle handle-resize" data-action="resize">⤡</div>
+    <div class="sticker-handle handle-rotate" data-action="rotate">↻</div>
+  `;
+
+  stage.appendChild(node);
+  attachStickerInteractions(node, s);
+}
+
+function attachStickerInteractions(node, s) {
+  // Selection
+  node.addEventListener('mousedown', (e) => {
+    if (e.target.dataset.action) return; // handle clicks separately
+    selectSticker(s.id);
+    startDrag(e, node, s);
+  });
+  node.addEventListener('touchstart', (e) => {
+    if (e.target.dataset.action) return;
+    selectSticker(s.id);
+    startDrag(e, node, s);
+  }, { passive: false });
+
+  node.querySelector('[data-action="delete"]').addEventListener('click', (e) => {
+    e.stopPropagation();
+    deleteSticker(s.id);
+  });
+
+  // Resize
+  const resizeHandle = node.querySelector('[data-action="resize"]');
+  resizeHandle.addEventListener('mousedown', (e) => {
+    e.stopPropagation();
+    startResize(e, node, s);
+  });
+  resizeHandle.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    startResize(e, node, s);
+  }, { passive: false });
+
+  // Rotate
+  const rotateHandle = node.querySelector('[data-action="rotate"]');
+  rotateHandle.addEventListener('mousedown', (e) => {
+    e.stopPropagation();
+    startRotate(e, node, s);
+  });
+  rotateHandle.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    startRotate(e, node, s);
+  }, { passive: false });
+}
+
+function getPoint(e) {
+  if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  return { x: e.clientX, y: e.clientY };
+}
+
+function startDrag(e, node, s) {
+  e.preventDefault();
+  const rect = canvasFrame.getBoundingClientRect();
+  const p0 = getPoint(e);
+  const x0 = s.x;
+  const y0 = s.y;
+
+  function move(ev) {
+    const p = getPoint(ev);
+    const dx = (p.x - p0.x) / rect.width * 100;
+    const dy = (p.y - p0.y) / rect.height * 100;
+    s.x = Math.max(-10, Math.min(110, x0 + dx));
+    s.y = Math.max(-10, Math.min(110, y0 + dy));
+    node.style.left = s.x + '%';
+    node.style.top = s.y + '%';
+    ev.preventDefault();
+  }
+  function up() {
+    document.removeEventListener('mousemove', move);
+    document.removeEventListener('mouseup', up);
+    document.removeEventListener('touchmove', move);
+    document.removeEventListener('touchend', up);
+  }
+  document.addEventListener('mousemove', move);
+  document.addEventListener('mouseup', up);
+  document.addEventListener('touchmove', move, { passive: false });
+  document.addEventListener('touchend', up);
+}
+
+function startResize(e, node, s) {
+  e.preventDefault();
+  const rect = canvasFrame.getBoundingClientRect();
+  const nodeRect = node.getBoundingClientRect();
+  const cx = nodeRect.left + nodeRect.width / 2;
+  const cy = nodeRect.top + nodeRect.height / 2;
+  const p0 = getPoint(e);
+  const d0 = Math.hypot(p0.x - cx, p0.y - cy);
+  const w0 = s.w;
+
+  function move(ev) {
+    const p = getPoint(ev);
+    const d = Math.hypot(p.x - cx, p.y - cy);
+    const scale = d / d0;
+    s.w = Math.max(5, Math.min(80, w0 * scale));
+    node.style.width = s.w + '%';
+    ev.preventDefault();
+  }
+  function up() {
+    document.removeEventListener('mousemove', move);
+    document.removeEventListener('mouseup', up);
+    document.removeEventListener('touchmove', move);
+    document.removeEventListener('touchend', up);
+  }
+  document.addEventListener('mousemove', move);
+  document.addEventListener('mouseup', up);
+  document.addEventListener('touchmove', move, { passive: false });
+  document.addEventListener('touchend', up);
+}
+
+function startRotate(e, node, s) {
+  e.preventDefault();
+  const nodeRect = node.getBoundingClientRect();
+  const cx = nodeRect.left + nodeRect.width / 2;
+  const cy = nodeRect.top + nodeRect.height / 2;
+  const p0 = getPoint(e);
+  const a0 = Math.atan2(p0.y - cy, p0.x - cx) * 180 / Math.PI;
+  const r0 = s.rotation;
+
+  function move(ev) {
+    const p = getPoint(ev);
+    const a = Math.atan2(p.y - cy, p.x - cx) * 180 / Math.PI;
+    s.rotation = r0 + (a - a0);
+    node.style.transform = `rotate(${s.rotation}deg)`;
+    ev.preventDefault();
+  }
+  function up() {
+    document.removeEventListener('mousemove', move);
+    document.removeEventListener('mouseup', up);
+    document.removeEventListener('touchmove', move);
+    document.removeEventListener('touchend', up);
+  }
+  document.addEventListener('mousemove', move);
+  document.addEventListener('mouseup', up);
+  document.addEventListener('touchmove', move, { passive: false });
+  document.addEventListener('touchend', up);
+}
+
+function selectSticker(id) {
+  state.selectedId = id;
+  document.querySelectorAll('.placed-sticker').forEach(n => {
+    n.classList.toggle('selected', parseInt(n.dataset.stickerId) === id);
+    if (parseInt(n.dataset.stickerId) === id) {
+      stage.appendChild(n); // bring to front
+    }
+  });
+}
+
+function deselectAll() {
+  state.selectedId = null;
+  document.querySelectorAll('.placed-sticker').forEach(n => n.classList.remove('selected'));
+}
+
+function deleteSticker(id) {
+  state.placedStickers = state.placedStickers.filter(s => s.id !== id);
+  const node = document.querySelector(`[data-sticker-id="${id}"]`);
+  if (node) node.remove();
+  if (state.selectedId === id) state.selectedId = null;
+  updateUI();
+}
+
+/* ============================================
+   UI updates
+   ============================================ */
+function updateUI() {
+  const n = state.placedStickers.length;
+  stickerCount.textContent = String(n).padStart(2, '0');
+  clearBtn.disabled = n === 0;
+  saveBtn.disabled = !state.imageLoaded;
+  downloadBtn.disabled = !state.imageLoaded;
+}
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+/* ============================================
+   RENDER TO CANVAS (for export)
+   ============================================ */
+async function renderComposite() {
+  const useCutout = state.useCutout && state.cutoutDataURL;
+
+  return new Promise(async (resolve) => {
+    const SIZE = 1024;
+    const canvas = document.createElement('canvas');
+    canvas.width = SIZE;
+    canvas.height = SIZE;
+    const ctx = canvas.getContext('2d');
+
+    // Helper to load an image
+    const loadImg = (src) => new Promise((res, rej) => {
+      const i = new Image();
+      i.crossOrigin = 'anonymous';
+      i.onload = () => res(i);
+      i.onerror = rej;
+      i.src = src;
+    });
+
+    if (useCutout) {
+      // === CUTOUT MODE: transparent background, white-outlined subject + stickers ===
+      // We DRAW everything onto the canvas with white outlines, on a transparent background.
+      // iPhone's Add Sticker works best with a transparent or single-color background and crisp subject edges.
+
+      // Cover-fit the cutout the same way the preview does
+      const cutoutImg = await loadImg(state.cutoutDataURL);
+      const photoCanvas = coverFitToCanvas(cutoutImg, SIZE);
+
+      // Build subject layer with white outline
+      const subjectWithOutline = addWhiteOutline(photoCanvas, Math.round(SIZE * 0.012));
+      ctx.drawImage(subjectWithOutline, 0, 0);
+
+      // Now draw each sticker with a white outline as well
+      for (const s of state.placedStickers) {
+        const svgStr = stickers[s.type](currentPalette.colors);
+        const m = svgStr.match(/viewBox="0 0 (\d+) (\d+)"/);
+        const vbW = m ? parseFloat(m[1]) : 100;
+        const vbH = m ? parseFloat(m[2]) : 100;
+        const aspect = vbH / vbW;
+        const w = (s.w / 100) * SIZE;
+        const h = w * aspect;
+
+        const stickerCanvas = await rasterizeSVG(svgStr, w, h);
+        const outlined = addWhiteOutline(stickerCanvas, Math.round(SIZE * 0.008));
+
+        // Draw centered + rotated
+        const cx = (s.x / 100) * SIZE + w / 2;
+        const cy = (s.y / 100) * SIZE + h / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(s.rotation * Math.PI / 180);
+        // outlined canvas is bigger than the sticker (because of the outline padding); center it
+        ctx.drawImage(outlined, -outlined.width / 2, -outlined.height / 2);
+        ctx.restore();
+      }
+
+      resolve(canvas.toDataURL('image/png'));
+    } else {
+      // === STANDARD MODE: full photo background, sticker overlays ===
+      const img = await loadImg(baseImage.src);
+      const sourceAspect = img.width / img.height;
+      let sx, sy, sw, sh;
+      if (sourceAspect > 1) {
+        sh = img.height; sw = img.height; sx = (img.width - sw) / 2; sy = 0;
+      } else {
+        sw = img.width; sh = img.width; sx = 0; sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, SIZE, SIZE);
+
+      for (const s of state.placedStickers) {
+        const svgStr = stickers[s.type](currentPalette.colors);
+        const m = svgStr.match(/viewBox="0 0 (\d+) (\d+)"/);
+        const vbW = m ? parseFloat(m[1]) : 100;
+        const vbH = m ? parseFloat(m[2]) : 100;
+        const aspect = vbH / vbW;
+        const w = (s.w / 100) * SIZE;
+        const h = w * aspect;
+        const cx = (s.x / 100) * SIZE + w / 2;
+        const cy = (s.y / 100) * SIZE + h / 2;
+
+        const sImg = await rasterizeSVGtoImage(svgStr);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(s.rotation * Math.PI / 180);
+        ctx.shadowColor = 'rgba(0,0,0,0.25)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetX = 4;
+        ctx.shadowOffsetY = 6;
+        ctx.drawImage(sImg, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+
+      resolve(canvas.toDataURL('image/png'));
+    }
+  });
+}
+
+/* Helpers used by renderComposite */
+
+function coverFitToCanvas(img, size) {
+  // Cutout images are already transparent PNGs of the full-size photo.
+  // Fit them cover-style onto a square `size`x`size` transparent canvas.
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const cx = c.getContext('2d');
+  const aspect = img.width / img.height;
+  let sx, sy, sw, sh;
+  if (aspect > 1) {
+    sh = img.height; sw = img.height; sx = (img.width - sw) / 2; sy = 0;
+  } else {
+    sw = img.width; sh = img.width; sx = 0; sy = (img.height - sh) / 2;
+  }
+  cx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
+  return c;
+}
+
+function rasterizeSVG(svgStr, w, h) {
+  return new Promise((res) => {
+    const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const i = new Image();
+    i.onload = () => {
+      const c = document.createElement('canvas');
+      // Use higher res for sharper outlines, then we'll downscale inline
+      c.width = Math.round(w);
+      c.height = Math.round(h);
+      const cx = c.getContext('2d');
+      cx.drawImage(i, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c);
+    };
+    i.onerror = () => { URL.revokeObjectURL(url); res(document.createElement('canvas')); };
+    i.src = url;
+  });
+}
+
+function rasterizeSVGtoImage(svgStr) {
+  return new Promise((res) => {
+    const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const i = new Image();
+    i.onload = () => { URL.revokeObjectURL(url); res(i); };
+    i.onerror = () => { URL.revokeObjectURL(url); res(i); };
+    i.src = url;
+  });
+}
+
+/**
+ * Take a canvas with a transparent-background subject and return a NEW canvas
+ * that is the subject with a thick white outline around its alpha shape.
+ *
+ * Technique: paint the source image multiple times offset in a circle, with
+ * white tinting (using "source-in" composite), to grow a white halo.
+ * Then paint the original on top.
+ */
+function addWhiteOutline(srcCanvas, thickness) {
+  const pad = thickness + 2;
+  const out = document.createElement('canvas');
+  out.width = srcCanvas.width + pad * 2;
+  out.height = srcCanvas.height + pad * 2;
+  const octx = out.getContext('2d');
+
+  // 1) Build a "white silhouette" from the source's alpha channel
+  const silhouette = document.createElement('canvas');
+  silhouette.width = srcCanvas.width;
+  silhouette.height = srcCanvas.height;
+  const sctx = silhouette.getContext('2d');
+  sctx.drawImage(srcCanvas, 0, 0);
+  sctx.globalCompositeOperation = 'source-in';
+  sctx.fillStyle = '#ffffff';
+  sctx.fillRect(0, 0, silhouette.width, silhouette.height);
+
+  // 2) Stamp the silhouette in a circle of offsets to grow it outward
+  const steps = 24;
+  for (let i = 0; i < steps; i++) {
+    const angle = (i / steps) * Math.PI * 2;
+    const dx = Math.cos(angle) * thickness;
+    const dy = Math.sin(angle) * thickness;
+    octx.drawImage(silhouette, pad + dx, pad + dy);
+  }
+  // Add a few intermediate radii for a fuller halo (smooths gaps)
+  for (let r = thickness * 0.5; r < thickness; r += thickness * 0.25) {
+    for (let i = 0; i < steps; i++) {
+      const angle = (i / steps) * Math.PI * 2;
+      const dx = Math.cos(angle) * r;
+      const dy = Math.sin(angle) * r;
+      octx.drawImage(silhouette, pad + dx, pad + dy);
+    }
+  }
+
+  // 3) Draw the original image on top, fully opaque where it was opaque
+  octx.drawImage(srcCanvas, pad, pad);
+
+  return out;
+}
+
+async function downloadCurrent() {
+  if (!state.imageLoaded) return;
+  if (state.useCutout && state.cutoutLoading) {
+    showToast('Hang on — still cutting out the subject');
+    return;
+  }
+  if (state.useCutout && !state.cutoutDataURL) {
+    showToast('No cutout yet — toggle off or wait/retry');
+    return;
+  }
+  deselectAll();
+  showToast('Rendering...');
+  const dataURL = await renderComposite();
+  const a = document.createElement('a');
+  a.href = dataURL;
+  a.download = `birthday-sticker-${Date.now()}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('Downloaded ✓');
+}
+
+async function saveToGallery() {
+  if (!state.imageLoaded) return;
+  if (state.useCutout && state.cutoutLoading) {
+    showToast('Hang on — still cutting out the subject');
+    return;
+  }
+  if (state.useCutout && !state.cutoutDataURL) {
+    showToast('No cutout yet — toggle off or wait/retry');
+    return;
+  }
+  deselectAll();
+  showToast('Rendering...');
+  const dataURL = await renderComposite();
+  state.gallery.push({ id: Date.now(), dataURL });
+  renderGallery();
+  showToast('Saved to gallery ✓');
+}
+
+function renderGallery() {
+  if (state.gallery.length === 0) {
+    galleryEl.innerHTML = '<div class="gallery-empty">No saves yet</div>';
+    return;
+  }
+  galleryEl.innerHTML = state.gallery.slice().reverse().map(g => `
+    <div class="gallery-item" data-id="${g.id}">
+      <img src="${g.dataURL}" alt="saved">
+      <div class="gi-actions">
+        <button data-act="dl">Download</button>
+        <button data-act="rm">Remove</button>
+      </div>
+    </div>
+  `).join('');
+
+  galleryEl.querySelectorAll('.gallery-item').forEach(el => {
+    const id = parseInt(el.dataset.id);
+    el.querySelector('[data-act="dl"]').addEventListener('click', () => {
+      const item = state.gallery.find(g => g.id === id);
+      const a = document.createElement('a');
+      a.href = item.dataURL;
+      a.download = `birthday-sticker-${id}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+    el.querySelector('[data-act="rm"]').addEventListener('click', () => {
+      state.gallery = state.gallery.filter(g => g.id !== id);
+      renderGallery();
+    });
+  });
+}
+
+init();
+</script>
+</body>
+</html>
